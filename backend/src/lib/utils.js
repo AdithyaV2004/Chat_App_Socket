@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
-import { ENV } from "./env";
+import { ENV } from "./env.js";
 
 dotenv.config()
 
