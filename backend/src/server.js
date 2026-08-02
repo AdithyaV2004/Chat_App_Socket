@@ -10,7 +10,7 @@ import { ENV } from "./lib/env.js";
 
 const app=express();
 app.use(express.json());
-app.use(cookieParser())
+app.use(cookieParser());
 
 const PORT=ENV.PORT;
 
