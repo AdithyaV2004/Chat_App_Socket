@@ -1,3 +1,5 @@
+import { sendWelcomEmail } from "../emails/emailHandlers.js";
+import { ENV } from "../lib/env.js";
 import { generateToken } from "../lib/utils.js";
 import User from "../models/User.js";
 import bcrypt from "bcryptjs"
@@ -49,6 +51,11 @@ export const signup=async(req, res)=>{
                 email: newUser.email,
                 profilePic: newUser.profilePic
             })
+            // try{
+            //     await sendWelcomEmail(newUser.email, newUser.fullName, ENV.CLIENT_URL)
+            // }catch(error){
+            //     console.log("Failed to send welcome email", error)
+            // }   Need real domain to test.
         }else{
             res.status(401).json({
                 success:false,
